@@ -1,0 +1,20 @@
+# Daten nie ins Repo
+data/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+.DS_Store
+
+# Modelle (zu groß für Git; Produktionsmodell kommt später als Release-Asset bzw. ins Container-Image)
+models/
+
+# Gebaute Artefakte für die API (Modell + Serving-Datenbank), kommen per Release-Asset ins Image
+artifacts/

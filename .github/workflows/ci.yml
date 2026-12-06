@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      # Mit dem neuesten Modell-Release laufen auch die API-Tests. Ohne Release werden sie übersprungen.
+      - name: Artefakte aus dem neuesten Release holen (falls vorhanden)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download --pattern '*' --dir artifacts || echo "Noch kein Modell-Release, API-Tests werden übersprungen."
+      - run: uv run pytest -q

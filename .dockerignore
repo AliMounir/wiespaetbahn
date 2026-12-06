@@ -1,0 +1,11 @@
+# Nur das ins Image, was der Dockerfile wirklich kopiert. Vor allem keine Rohdaten.
+data/
+models/
+.venv/
+.git/
+docs/
+tests/
+**/__pycache__/
+*.pyc
+.env
+.env.*

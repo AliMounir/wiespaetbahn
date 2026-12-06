@@ -1,0 +1,39 @@
+name: Monatliches Retraining
+# Am 4. jedes Monats ist die Monatsdatei des Vormonats normalerweise veröffentlicht.
+on:
+  schedule:
+    - cron: '0 4 4 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # nur für das Release mit den neuen Artefakten
+
+concurrency:
+  group: retrain
+  cancel-in-progress: false
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - name: Daten laden (5,6 GB Download, danach ~0,2 GB)
+        run: uv run python -I ml/fetch_data.py
+      - name: Trainingstabelle
+        run: uv run python -I ml/build_features.py
+      - name: Training, Bewertung, Produktionsmodell
+        run: PYTHONUNBUFFERED=1 uv run python -I ml/train.py --final
+      - name: Serving-Artefakte
+        run: uv run python -I ml/build_serving.py
+      - name: Tests gegen die neuen Artefakte
+        run: uv run pytest -q
+      - name: Release mit Artefakten und Bewertung
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="model-$(date -u +%Y-%m-%d)"
+          cp ml/reports/bewertung.md artifacts/bewertung.md
+          gh release create "$TAG" artifacts/* --title "Modell $TAG" --notes-file ml/reports/bewertung.md

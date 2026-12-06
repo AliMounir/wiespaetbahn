@@ -1,0 +1,67 @@
+name: Deploy API
+on:
+  push:
+    branches: [main]
+    paths: ['services/**', 'ml/wsb/**', 'pyproject.toml', 'uv.lock']
+  workflow_run:
+    workflows: ['Monatliches Retraining']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write   # Image nach GHCR
+  id-token: write   # Anmeldung bei Azure per OIDC, ohne gespeichertes Passwort
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Neueste Modell-Artefakte holen
+        id: artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release download --pattern '*' --dir artifacts; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Noch kein Modell-Release vorhanden, Deploy übersprungen (siehe docs/RUNBOOK.md, Schritt 2)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Image-Name (GHCR verlangt Kleinbuchstaben)
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/wiespaetbahn-api" >> "$GITHUB_ENV"
+      - uses: docker/setup-buildx-action@v3
+        if: steps.artifacts.outputs.ready == 'true'
+      - uses: docker/login-action@v3
+        if: steps.artifacts.outputs.ready == 'true'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/build-push-action@v6
+        if: steps.artifacts.outputs.ready == 'true'
+        with:
+          context: .
+          file: services/predictor/Dockerfile
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.sha }},${{ env.IMAGE }}:latest
+      # Die Azure-Schritte laufen erst, wenn die OIDC-Variablen gesetzt sind (siehe docs/RUNBOOK.md).
+      - uses: azure/login@v2
+        if: steps.artifacts.outputs.ready == 'true' && vars.AZURE_CLIENT_ID != ''
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Container App auf das neue Image umstellen
+        if: steps.artifacts.outputs.ready == 'true' && vars.AZURE_CLIENT_ID != ''
+        run: |
+          az extension add --name containerapp --upgrade --only-show-errors
+          az containerapp update --name wiespaetbahn-api --resource-group wiespaetbahn-rg --image "$IMAGE:${{ github.sha }}"
+          FQDN=$(az containerapp show --name wiespaetbahn-api --resource-group wiespaetbahn-rg --query properties.configuration.ingress.fqdn -o tsv)
+          for i in 1 2 3 4 5 6; do curl -fsS "https://$FQDN/health" && exit 0; sleep 10; done; exit 1

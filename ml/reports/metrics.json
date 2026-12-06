@@ -1,0 +1,243 @@
+{
+ "test": {
+  "A: „Der Fahrplan stimmt“": {
+   "log_loss": 17.201205384313077,
+   "rps": 0.2150416071900608,
+   "brier_ueber_15": 0.2445318530266984,
+   "brier_ausfall": 0.043825535289452815,
+   "ece_puenktlich": 0.4980259053661116,
+   "accuracy": 0.5019740946338884
+  },
+  "Netz-Durchschnitt (letzte 28 Tage)": {
+   "log_loss": 1.4022268310912551,
+   "rps": 0.142343409317979,
+   "brier_ueber_15": 0.18523053014742735,
+   "brier_ausfall": 0.04200871713159323,
+   "ece_puenktlich": 0.02981789150168513,
+   "accuracy": 0.5019740946338884
+  },
+  "B: Historie dieses Zugs (91 Tage, α=10)": {
+   "log_loss": 1.3068171230100647,
+   "rps": 0.1281432259665387,
+   "brier_ueber_15": 0.16177415570265624,
+   "brier_ausfall": 0.042537204443838385,
+   "ece_puenktlich": 0.03187748184038967,
+   "accuracy": 0.5083965107057891
+  },
+  "LightGBM (kalibriert)": {
+   "log_loss": 1.2659582083626115,
+   "rps": 0.12337203269936385,
+   "brier_ueber_15": 0.15616182938625475,
+   "brier_ausfall": 0.041324966392294736,
+   "ece_puenktlich": 0.036450438915291074,
+   "accuracy": 0.5168279143536876
+  }
+ },
+ "segmente": [
+  {
+   "Segment": "früh (5–9 Uhr)",
+   "Ankünfte": "78,028",
+   "RPS Historie": "0.1095",
+   "RPS Modell": "0.1051",
+   "Verbesserung": "4.0 %"
+  },
+  {
+   "Segment": "tagsüber (9–16)",
+   "Ankünfte": "187,993",
+   "RPS Historie": "0.1244",
+   "RPS Modell": "0.1199",
+   "Verbesserung": "3.7 %"
+  },
+  {
+   "Segment": "abends (16–21)",
+   "Ankünfte": "134,345",
+   "RPS Historie": "0.1363",
+   "RPS Modell": "0.1309",
+   "Verbesserung": "3.9 %"
+  },
+  {
+   "Segment": "spät (21–5)",
+   "Ankünfte": "72,509",
+   "RPS Historie": "0.1428",
+   "RPS Modell": "0.1382",
+   "Verbesserung": "3.2 %"
+  },
+  {
+   "Segment": "ICE",
+   "Ankünfte": "338,427",
+   "RPS Historie": "0.1282",
+   "RPS Modell": "0.1236",
+   "Verbesserung": "3.6 %"
+  },
+  {
+   "Segment": "IC",
+   "Ankünfte": "91,566",
+   "RPS Historie": "0.1287",
+   "RPS Modell": "0.1221",
+   "Verbesserung": "5.1 %"
+  },
+  {
+   "Segment": "andere (EC, RJ, NJ, TGV …)",
+   "Ankünfte": "42,882",
+   "RPS Historie": "0.1264",
+   "RPS Modell": "0.1243",
+   "Verbesserung": "1.6 %"
+  },
+  {
+   "Segment": "mit eigener Zughistorie",
+   "Ankünfte": "449,827",
+   "RPS Historie": "0.1265",
+   "RPS Modell": "0.1222",
+   "Verbesserung": "3.4 %"
+  },
+  {
+   "Segment": "ohne eigene Zughistorie (neu/umbenannt)",
+   "Ankünfte": "23,048",
+   "RPS Historie": "0.1598",
+   "RPS Modell": "0.1455",
+   "Verbesserung": "9.0 %"
+  },
+  {
+   "Segment": "große Bahnhöfe",
+   "Ankünfte": "227,428",
+   "RPS Historie": "0.1283",
+   "RPS Modell": "0.1243",
+   "Verbesserung": "3.1 %"
+  },
+  {
+   "Segment": "kleinere Bahnhöfe",
+   "Ankünfte": "245,447",
+   "RPS Historie": "0.1280",
+   "RPS Modell": "0.1225",
+   "Verbesserung": "4.3 %"
+  }
+ ],
+ "kalibrierung_puenktlich": [
+  {
+   "bereich": "0.0–0.1",
+   "n": 6769,
+   "vorhergesagt": 0.082,
+   "eingetreten": 0.078
+  },
+  {
+   "bereich": "0.1–0.2",
+   "n": 46710,
+   "vorhergesagt": 0.156,
+   "eingetreten": 0.164
+  },
+  {
+   "bereich": "0.2–0.3",
+   "n": 68018,
+   "vorhergesagt": 0.252,
+   "eingetreten": 0.289
+  },
+  {
+   "bereich": "0.3–0.4",
+   "n": 72212,
+   "vorhergesagt": 0.35,
+   "eingetreten": 0.404
+  },
+  {
+   "bereich": "0.4–0.5",
+   "n": 71893,
+   "vorhergesagt": 0.45,
+   "eingetreten": 0.495
+  },
+  {
+   "bereich": "0.5–0.6",
+   "n": 69583,
+   "vorhergesagt": 0.549,
+   "eingetreten": 0.595
+  },
+  {
+   "bereich": "0.6–0.7",
+   "n": 61590,
+   "vorhergesagt": 0.649,
+   "eingetreten": 0.682
+  },
+  {
+   "bereich": "0.7–0.8",
+   "n": 48991,
+   "vorhergesagt": 0.747,
+   "eingetreten": 0.775
+  },
+  {
+   "bereich": "0.8–0.9",
+   "n": 25716,
+   "vorhergesagt": 0.841,
+   "eingetreten": 0.86
+  },
+  {
+   "bereich": "0.9–1.0",
+   "n": 1393,
+   "vorhergesagt": 0.911,
+   "eingetreten": 0.946
+  }
+ ],
+ "baseline_alpha": 10,
+ "temperatur": 1.030131061895592,
+ "beste_runde": 121,
+ "top_features_gain_pct": {
+  "zug_halt_91_mean_delay": 25.1,
+  "eva": 16.5,
+  "zug_halt_28_mean_delay": 5.1,
+  "fenster_91_mean_delay": 4.4,
+  "run_minutes": 4.2,
+  "zug_halt_91_p1": 3.3,
+  "zug_halt_91_p5": 2.7,
+  "zug_halt_91_p3": 2.2,
+  "netz_91_p5": 2.0,
+  "hour": 1.9,
+  "zug_halt_91_p2": 1.9,
+  "stop_num": 1.8,
+  "is_weekend": 1.7,
+  "netz_28_n": 1.3,
+  "zug_halt_91_n": 1.1
+ },
+ "beispiel_ice615_muenchen": {
+  "fahrten": 60,
+  "modell_mittel": [
+   0.253,
+   0.154,
+   0.182,
+   0.245,
+   0.141,
+   0.025
+  ],
+  "historie_mittel": [
+   0.287,
+   0.16,
+   0.163,
+   0.224,
+   0.14,
+   0.026
+  ],
+  "eingetreten": [
+   0.467,
+   0.167,
+   0.133,
+   0.15,
+   0.067,
+   0.017
+  ]
+ },
+ "zeilen": {
+  "train": 5009418,
+  "val": 495561,
+  "test": 472875
+ },
+ "splits": {
+  "train": [
+   "2024-08",
+   "2026-07"
+  ],
+  "val": [
+   "2026-08",
+   "2026-09"
+  ],
+  "test": [
+   "2026-10",
+   "2026-11"
+  ]
+ }
+}
