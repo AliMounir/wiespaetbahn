@@ -36,4 +36,10 @@ jobs:
         run: |
           TAG="model-$(date -u +%Y-%m-%d)"
           cp ml/reports/bewertung.md artifacts/bewertung.md
-          gh release create "$TAG" artifacts/* --title "Modell $TAG" --notes-file ml/reports/bewertung.md
+          {
+            echo "**Daten:** abgeleitet aus [piebro/deutsche-bahn-data](https://huggingface.co/datasets/piebro/deutsche-bahn-data),"
+            echo "Lizenz CC BY 4.0, Ursprung Deutsche Bahn (Timetables API). Kein Angebot der Deutschen Bahn, nur zur Unterhaltung."
+            echo
+            cat ml/reports/bewertung.md
+          } > release_notes.md
+          gh release create "$TAG" artifacts/* --title "Modell $TAG" --notes-file release_notes.md

@@ -66,10 +66,9 @@ gh workflow run deploy.yml
 
 ## Einmalige Einrichtung (offen, braucht dich)
 
-1. **GitHub:** Repo `wiespaetbahn` anlegen (öffentlich), pushen.
-2. **Erstes Modell-Release** aus den lokalen Artefakten:
-   `gh release create model-2026-12-06 artifacts/* --notes-file ml/reports/bewertung.md`
-3. **Image bauen:** `gh workflow run deploy.yml`. Danach in GitHub unter *Packages → wiespaetbahn-api → Package settings* die Sichtbarkeit auf **Public** stellen. Dann kann Azure das Image ohne Zugangsdaten ziehen.
+1. ✅ **GitHub:** öffentliches Repo [AliMounir/wiespaetbahn](https://github.com/AliMounir/wiespaetbahn) (06.12.2026).
+2. ✅ **Erstes Modell-Release:** `model-2026-12-06` (Modell, Serving-Datenbank, Bewertung).
+3. ✅ **Image bauen:** `gh workflow run deploy.yml`. Das Image erbt die Sichtbarkeit des öffentlichen Repos, Azure kann es also ohne Zugangsdaten ziehen (geprüft am 06.12.2026).
 4. **Azure for Students** mit der Uni-Mail aktivieren, Azure CLI installieren, `az login`.
 5. **API anlegen:** `IMAGE=ghcr.io/alimounir/wiespaetbahn-api:latest ALLOWED_ORIGINS=https://<vercel-domain> ./infra/azure/deploy.sh`
 6. **Budget-Alarm** im Azure-Portal: *Cost Management → Budgets → 1 €, Warnung an deine Mail*.

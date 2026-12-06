@@ -49,8 +49,23 @@ jobs:
         with:
           context: .
           file: services/predictor/Dockerfile
-          push: true
+          load: true    # erst lokal testen, nur ein getestetes Image wird gepusht
+          push: false
           tags: ${{ env.IMAGE }}:${{ github.sha }},${{ env.IMAGE }}:latest
+      - name: Smoke-Test des Images (startet es, beantwortet es eine echte Prognose?)
+        if: steps.artifacts.outputs.ready == 'true'
+        run: |
+          docker run -d --name api -p 8000:8000 "$IMAGE:${{ github.sha }}"
+          for i in $(seq 1 30); do curl -fsS localhost:8000/health && break; sleep 1; done
+          TRAIN=$(curl -fsS "localhost:8000/v1/trains?from=Stuttgart%20Hbf&to=M%C3%BCnchen%20Hbf" | jq -r '.trains[0].train_number')
+          test -n "$TRAIN" && test "$TRAIN" != null
+          curl -fsS "localhost:8000/v1/predict?train=$TRAIN&from=Stuttgart%20Hbf&to=M%C3%BCnchen%20Hbf&date=$(date -u -d '+1 day' +%F)" \
+            | jq -e '(.prediction.classes | map(.probability) | add) > 0.99 and (.reasons | length) == 3'
+          docker logs api | tail -5
+          docker rm -f api
+      - name: Image nach GHCR pushen
+        if: steps.artifacts.outputs.ready == 'true'
+        run: docker push "$IMAGE:${{ github.sha }}" && docker push "$IMAGE:latest"
       # Die Azure-Schritte laufen erst, wenn die OIDC-Variablen gesetzt sind (siehe docs/RUNBOOK.md).
       - uses: azure/login@v2
         if: steps.artifacts.outputs.ready == 'true' && vars.AZURE_CLIENT_ID != ''
