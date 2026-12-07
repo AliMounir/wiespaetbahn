@@ -32,14 +32,16 @@ jobs:
         run: uv run --no-sync python -I ml/fetch_artifacts.py
       - name: API über den Vercel-Einstieg starten und abfragen
         run: |
-          uv run --no-sync uvicorn vercel_api:app --port 8000 &
+          .venv/bin/uvicorn vercel_api:app --port 8000 &   # direkt, damit uv seine Cache-Sperre nicht hält
+          PID=$!
           for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
           DAY=$(curl -sf localhost:8000/health | jq -r .cutoff)
           curl -sf "localhost:8000/v1/stations?q=hamburg" | jq -e 'length > 0'
           TRAIN=$(curl -sf "localhost:8000/v1/trains?from=Hamburg%20Hbf&to=Berlin%20Hauptbahnhof" | jq -r '.trains[0].train')
           curl -sfG localhost:8000/v1/predict --data-urlencode "train=$TRAIN" --data-urlencode "from=Hamburg Hbf" \
             --data-urlencode "to=Berlin Hauptbahnhof" --data-urlencode "date=$DAY" | jq -e '.prediction.p_on_time >= 0'
-          curl -sf localhost:8000/v1/model | jq -e '.test'
+          curl -sf localhost:8000/v1/model | jq -e '.test' > /dev/null
+          kill $PID
 
   web:
     runs-on: ubuntu-latest
