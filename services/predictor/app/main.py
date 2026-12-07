@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import logging
 import sys
+import threading
 import time
 from contextlib import asynccontextmanager
 from datetime import date, datetime, timedelta, timezone
@@ -27,12 +28,22 @@ settings = Settings()
 logging.basicConfig(level=logging.INFO, format='%(message)s', stream=sys.stdout)
 log = logging.getLogger('wsb')
 state: dict[str, Predictor] = {}
+_loading = threading.Lock()
+
+
+def predictor() -> Predictor:
+    """Lädt Modell und Datenbank beim ersten Bedarf, falls die Plattform kein Lifespan-Event schickt (Serverless)."""
+    if 'predictor' not in state:
+        with _loading:
+            if 'predictor' not in state:
+                state['predictor'] = Predictor(settings.artifact_dir)
+                log.info(json.dumps({'event': 'startup', 'version': VERSION, **state['predictor'].meta}))
+    return state['predictor']
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    state['predictor'] = Predictor(settings.artifact_dir)
-    log.info(json.dumps({'event': 'startup', 'version': VERSION, **state['predictor'].meta}))
+    predictor()
     yield
     state.clear()
 
@@ -61,11 +72,16 @@ class RateLimiter:
 limiter = RateLimiter(settings.rate_limit_per_minute)
 
 
+def client_key(forwarded_for: str, peer: str | None) -> str:
+    """Schlüssel fürs Rate-Limit. Der letzte X-Forwarded-For-Eintrag ist die Adresse, die der Ingress (Azure)
+    selbst gesehen hat. Frühere Einträge schreibt der Client und könnte sie fälschen, um das Limit zu umgehen."""
+    return forwarded_for.split(',')[-1].strip() or peer or '-'
+
+
 @app.middleware('http')
 async def limit_and_log(request: Request, call_next):
     t0 = time.perf_counter()
-    forwarded = request.headers.get('x-forwarded-for', '')
-    client = forwarded.split(',')[0].strip() or (request.client.host if request.client else '-')
+    client = client_key(request.headers.get('x-forwarded-for', ''), request.client.host if request.client else None)
     if settings.rate_limit_per_minute and request.url.path.startswith('/v1/') and not limiter.allow(client):
         response = JSONResponse({'detail': 'Zu viele Anfragen. Bitte eine Minute warten, die Bahn wartet ja auch.'},
                                 status_code=429)
@@ -76,10 +92,6 @@ async def limit_and_log(request: Request, call_next):
                          'path': request.url.path, 'query': dict(request.query_params), 'status': response.status_code,
                          'ms': round(1000 * (time.perf_counter() - t0), 1)}, ensure_ascii=False))
     return response
-
-
-def predictor() -> Predictor:
-    return state['predictor']
 
 
 def train_number(train: str) -> str:
@@ -97,6 +109,7 @@ def check_date(day: date) -> None:
 def health() -> dict:
     p = predictor()
     return {'status': 'ok', 'version': VERSION, 'history_until': p.meta['data_until'], 'cutoff': p.meta['cutoff'],
+            'max_date': (p.cutoff + timedelta(days=settings.max_days_ahead)).isoformat(),
             'model_created': p.meta['model_created']}
 
 

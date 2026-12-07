@@ -1,0 +1,83 @@
+{
+  "_hinweis": "Vorab geschriebene Kommentare, keine Live-KI. Regeln (getestet): keine Ziffern in den Vorlagen, alle Zahlen kommen aus dem Modell; nur die Platzhalter {zug} {start} {ziel} {plan} {real}; Spott über das System, nie über Personal oder Reisende.",
+  "stimmungen": {
+    "puenktlich": {
+      "titel": "Das Orakel ist irritiert",
+      "texte": [
+        "Laut Orakel kommt {zug} pünktlich in {ziel} an. Wir sind genauso überrascht wie du.",
+        "{zug} nach {ziel}: Die Chancen stehen gut. Pack trotzdem einen Snack ein, aus Prinzip.",
+        "Das Orakel sieht Pünktlichkeit. Es hat sich die Augen gerieben und nochmal hingesehen. Immer noch Pünktlichkeit.",
+        "Ankunft wie im Fahrplan um {plan}? Klingt verdächtig, ist laut Historie aber realistisch.",
+        "Selten, aber möglich: {zug} gehört zu den Zügen, die sich an ihren eigenen Fahrplan halten.",
+        "Gute Nachrichten aus {ziel}. Erzähl es nicht weiter, sonst wird es noch schlechter.",
+        "Wenn {zug} heute zu spät kommt, ist das persönliches Pech, keine Statistik.",
+        "Die Glaskugel ist ungewohnt optimistisch. Fahrplan {plan}, das Orakel nickt."
+      ]
+    },
+    "zuversichtlich": {
+      "titel": "Vorsichtig optimistisch",
+      "texte": [
+        "Wahrscheinlich pünktlich. Das Wort „wahrscheinlich“ trägt in diesem Satz allerdings viel Gewicht.",
+        "{zug} kommt eher pünktlich in {ziel} an. Eher. Nicht sicher. Wir reden hier über Fernverkehr.",
+        "Gute Aussichten mit leichter Bewölkung: meistens pünktlich, gelegentlich nicht.",
+        "Das Orakel ist vorsichtig optimistisch. Das ist mehr, als es über die meisten Züge sagt.",
+        "Fahrplan {plan}, realistisch {real}. Für Fernverkehr fast schon langweilig.",
+        "Rechne mit {real} in {ziel} und freu dich, falls es früher wird.",
+        "Die Historie meint es gut mit {zug}. Ein knapper Anschluss sollte trotzdem nicht dein ganzer Plan sein.",
+        "Kein Grund zur Sorge, nur ein Grund für etwas Puffer."
+      ]
+    },
+    "muenzwurf": {
+      "titel": "Kopf oder Zahl",
+      "texte": [
+        "Pünktlich oder nicht? Das Orakel wirft eine Münze, und die Münze bleibt auf der Kante stehen.",
+        "{zug} nach {ziel}: ungefähr Kopf oder Zahl. Plane deinen Anschluss entsprechend.",
+        "Das Orakel legt sich fest: Es kommt drauf an.",
+        "Pünktlichkeit ist bei {zug} eher eine Stimmung als ein Versprechen.",
+        "Fahrplan {plan}. Ob das klappt, entscheidet sich irgendwo zwischen {start} und {ziel}.",
+        "Ein klares Vielleicht. Mehr gibt die Historie nicht her.",
+        "Halb pünktlich, halb Erlebnis. Ladekabel einpacken.",
+        "Das Orakel würde darauf keine Wette abschließen. In keine Richtung."
+      ]
+    },
+    "spaet": {
+      "titel": "Ein paar Minuten sind Tradition",
+      "texte": [
+        "Realistisch kommst du um {real} in {ziel} an. Der Fahrplan sagt {plan}, aber der Fahrplan sagt vieles.",
+        "Ein paar Minuten Verspätung sind bei {zug} keine Störung, sondern Tradition.",
+        "Plane mit {real}. Die Minuten dazwischen nennen wir hier „Zeit zum Durchatmen“.",
+        "Das Orakel empfiehlt: Kaffee holen, Erwartungen senken, {real} im Kopf behalten.",
+        "{zug} kommt meistens an. Nur eben nicht ganz dann, wenn es im Fahrplan steht.",
+        "Um {plan} wird die Uhr in {ziel} weiterlaufen, und {zug} wird noch nicht da sein. Wahrscheinlich.",
+        "Pünktlich wäre schön. Realistisch ist {real}.",
+        "Ein knapper Anschluss in {ziel}? Das Orakel hätte da Bedenken."
+      ]
+    },
+    "sehr_spaet": {
+      "titel": "Bring ein Hörbuch mit",
+      "texte": [
+        "Der Fahrplan sagt {plan}. Das Orakel sagt {real}. Das Orakel hat öfter recht.",
+        "{zug} nach {ziel} ist eine Reise mit Überraschungen. Die Überraschung ist meistens die Uhrzeit.",
+        "Wenn du um {plan} in {ziel} verabredet bist, sag lieber jetzt schon Bescheid.",
+        "Hier hilft kein Puffer, hier hilft ein Hörbuch. Ein langes.",
+        "Das Orakel hat nachgerechnet und ist danach kurz an die frische Luft gegangen.",
+        "Verspätung ist bei {zug} kein Risiko, sondern der Normalfall mit Ansage.",
+        "Realistisch: {real}. Optimistisch: auch nicht viel früher.",
+        "Wichtiger Termin in {ziel}? Nimm den Zug davor. Oder den davor."
+      ]
+    },
+    "ausfall": {
+      "titel": "Kommt er überhaupt?",
+      "texte": [
+        "Bei {zug} ist nicht nur die Uhrzeit offen, sondern auch die Frage, ob er überhaupt kommt.",
+        "Das Orakel sieht ein erhöhtes Risiko, dass {zug} gar nicht bis {ziel} fährt. Ein Plan B wäre keine schlechte Idee.",
+        "Ankunft in {ziel}: möglicherweise. Das ist die ehrlichste Antwort, die wir haben.",
+        "Schrödingers Zug: Bis du am Bahnsteig stehst, fährt {zug} und fährt nicht.",
+        "Die gute Nachricht: Wenn er ausfällt, kommt er wenigstens nicht zu spät.",
+        "Ein Ausfall ist hier keine exotische Ausnahme. Schau kurz vor der Fahrt in die offizielle Auskunft.",
+        "Das Orakel rät: Alternativverbindung merken. Nur so, für alle Fälle.",
+        "{zug} fährt meistens. Meistens ist bei diesem Zug aber ein dehnbarer Begriff."
+      ]
+    }
+  }
+}

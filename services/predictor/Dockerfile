@@ -10,8 +10,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     ARTIFACT_DIR=/srv/artifacts \
     PATH=/srv/.venv/bin:$PATH
 
-# LightGBM braucht OpenMP (unter Linux libgomp).
-RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+# Nur die Laufzeit-Abhängigkeiten (DuckDB, NumPy, FastAPI). Das Modell wertet wsb.trees ohne LightGBM aus,
+# deshalb braucht das Image weder OpenMP noch Polars.
 COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /usr/local/bin/uv
 
 WORKDIR /srv

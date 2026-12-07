@@ -88,4 +88,4 @@ uv run python -I ml/train.py            # Baselines + LightGBM + Bewertung → m
 ```
 **macOS-Hinweis:** LightGBM braucht `libomp`. Normalerweise kommt sie über `brew install libomp`. Ohne Homebrew-Schreibrechte reicht es, die von scikit-learn mitgelieferte Bibliothek neben das Projekt-Python zu kopieren:
 `cp .venv/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib ~/.local/share/uv/python/cpython-3.12.*/lib/`
-Unter Linux und im Container ist das nicht nötig (dort `libgomp1`).
+Nur das Training braucht LightGBM. Die API wertet das gespeicherte Textmodell mit `ml/wsb/trees.py` aus (reines Python/NumPy, identisch zu LightGBM bis auf 1e-12, geprüft in `tests/test_trees.py`).

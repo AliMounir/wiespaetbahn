@@ -744,34 +744,48 @@ source = { editable = "." }
 dependencies = [
     { name = "duckdb" },
     { name = "fastapi" },
-    { name = "holidays" },
-    { name = "lightgbm" },
-    { name = "polars" },
-    { name = "pyarrow" },
+    { name = "numpy" },
     { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
 dev = [
+    { name = "holidays" },
     { name = "httpx" },
+    { name = "lightgbm" },
+    { name = "polars" },
+    { name = "pyarrow" },
     { name = "pytest" },
     { name = "scikit-learn" },
+]
+train = [
+    { name = "holidays" },
+    { name = "lightgbm" },
+    { name = "polars" },
+    { name = "pyarrow" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "duckdb", specifier = ">=2.0.1" },
     { name = "fastapi", specifier = ">=0.165.2" },
-    { name = "holidays", specifier = ">=0.110" },
-    { name = "lightgbm", specifier = ">=4.7.0" },
-    { name = "polars", specifier = ">=2.2.0" },
-    { name = "pyarrow", specifier = ">=26.0.1" },
+    { name = "numpy", specifier = ">=2.5.5" },
     { name = "uvicorn", specifier = ">=0.55.0" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "holidays", specifier = ">=0.110" },
     { name = "httpx", specifier = ">=0.29.0" },
+    { name = "lightgbm", specifier = ">=4.7.0" },
+    { name = "polars", specifier = ">=2.2.0" },
+    { name = "pyarrow", specifier = ">=26.0.1" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "scikit-learn", specifier = ">=1.9.1" },
+]
+train = [
+    { name = "holidays", specifier = ">=0.110" },
+    { name = "lightgbm", specifier = ">=4.7.0" },
+    { name = "polars", specifier = ">=2.2.0" },
+    { name = "pyarrow", specifier = ">=26.0.1" },
 ]

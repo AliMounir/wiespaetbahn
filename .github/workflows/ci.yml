@@ -20,3 +20,39 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release download --pattern '*' --dir artifacts || echo "Noch kein Modell-Release, API-Tests werden übersprungen."
       - run: uv run pytest -q
+
+  runtime:
+    # Die API muss mit den schlanken Laufzeit-Abhängigkeiten allein laufen, so wie auf Vercel und im Container.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --no-dev
+      - name: Artefakte laden wie im Vercel-Build
+        run: uv run --no-sync python -I ml/fetch_artifacts.py
+      - name: API über den Vercel-Einstieg starten und abfragen
+        run: |
+          uv run --no-sync uvicorn vercel_api:app --port 8000 &
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          DAY=$(curl -sf localhost:8000/health | jq -r .cutoff)
+          curl -sf "localhost:8000/v1/stations?q=hamburg" | jq -e 'length > 0'
+          TRAIN=$(curl -sf "localhost:8000/v1/trains?from=Hamburg%20Hbf&to=Berlin%20Hauptbahnhof" | jq -r '.trains[0].train')
+          curl -sfG localhost:8000/v1/predict --data-urlencode "train=$TRAIN" --data-urlencode "from=Hamburg Hbf" \
+            --data-urlencode "to=Berlin Hauptbahnhof" --data-urlencode "date=$DAY" | jq -e '.prediction.p_on_time >= 0'
+          curl -sf localhost:8000/v1/model | jq -e '.test'
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build

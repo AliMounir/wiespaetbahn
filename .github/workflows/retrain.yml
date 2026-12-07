@@ -43,3 +43,10 @@ jobs:
             cat ml/reports/bewertung.md
           } > release_notes.md
           gh release create "$TAG" artifacts/* --title "Modell $TAG" --notes-file release_notes.md
+      # Das API-Projekt auf Vercel lädt beim Bauen das neueste Release. Der Hook (Vercel → Settings → Git →
+      # Deploy Hooks) steht als Secret im Repo. Ohne Secret wird der Schritt übersprungen.
+      - name: API auf Vercel neu bauen
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_API }}
+        run: |
+          if [ -n "$HOOK" ]; then curl -fsS -X POST "$HOOK"; else echo "Kein Deploy-Hook gesetzt, bitte in Vercel neu deployen."; fi

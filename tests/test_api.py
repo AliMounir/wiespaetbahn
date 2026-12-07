@@ -25,6 +25,11 @@ def test_station_search_ignores_umlauts(client):
     assert names[0] == 'München Hbf'
 
 
+def test_station_search_understands_hbf(client):
+    names = [s['name'] for s in client.get('/v1/stations', params={'q': 'Berlin Hbf'}).json()]
+    assert names[0] == 'Berlin Hauptbahnhof'
+
+
 def test_trains_between_stations(client):
     r = client.get('/v1/trains', params={'from': 'Stuttgart Hbf', 'to': 'München Hbf', 'after': '22:00'}).json()
     assert 'ICE 615' in [t['train'] for t in r['trains']]
@@ -38,6 +43,7 @@ def test_predict_returns_valid_distribution(client):
     assert len(probs) == 6 and sum(probs) == pytest.approx(1, abs=1e-3) and all(0 <= p <= 1 for p in probs)
     assert len(body['reasons']) == 3 and all(x['text'] for x in body['reasons'])
     assert body['train']['arrives_next_day'] is True  # 22:17 → 00:29
+    assert body['comment']['text'] and '{' not in body['comment']['text']
 
 
 def test_predict_accepts_number_only(client):
@@ -83,3 +89,9 @@ def test_rate_limiter():
     limiter = RateLimiter(per_minute=3)
     assert [limiter.allow('a') for _ in range(4)] == [True, True, True, False]
     assert limiter.allow('b')
+
+
+def test_rate_limit_key_ignores_spoofed_forwarded_for():
+    from app.main import client_key
+    assert client_key('1.2.3.4, 203.0.113.9', '10.0.0.1') == '203.0.113.9'  # nur der Ingress-Eintrag zählt
+    assert client_key('', '10.0.0.1') == '10.0.0.1'

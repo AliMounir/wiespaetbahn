@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/*
+  WieSpätBahn-Design: eigene Farben, bewusst nicht die der Deutschen Bahn.
+  Nur helles Design (color-scheme: light), Diagramme sind gegen Weiß geprüft.
+*/
+@theme {
+  --color-rot: #d63a2f;          /* Marke, Buttons (Weiß darauf: 4,7:1) */
+  --color-rot-text: #b92e24;     /* roter Text auf Weiß/Papier (6,0:1) */
+  --color-rot-hell: #fbe9e6;
+  --color-anthrazit: #1f2430;    /* Haupttext */
+  --color-grau: #5b6170;         /* Nebentext (6,2:1 auf Weiß) */
+  --color-linie: #e4e1dc;        /* Haarlinien */
+  --color-papier: #f6f4f1;       /* Seitenhintergrund */
+  --color-karte: #ffffff;
+  --color-gruen: #2e7d4f;
+  --color-gruen-hell: #e7f2eb;
+  --color-gelb: #f2a900;
+  --color-gelb-hell: #fdf3d9;
+
+  /* Verspätungsklassen: eine Rot-Rampe, hell = pünktlich, dunkel = sehr spät
+     (validiert: monoton, ΔL ≥ 0,06, hellste Stufe 2,08:1 auf Weiß). Ausfall: Anthrazit. */
+  --color-k0: #eea094;
+  --color-k1: #e57668;
+  --color-k2: #d6493b;
+  --color-k3: #b52c22;
+  --color-k4: #8b1f17;
+  --color-k5: #1f2430;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-papier);
+  color: var(--color-anthrazit);
+}
+
+/* Zeiten und Zugnummern in Spalten: gleich breite Ziffern */
+.zahl {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sichtbarer Fokus für Tastatur-Nutzer */
+:focus-visible {
+  outline: 3px solid var(--color-anthrazit);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

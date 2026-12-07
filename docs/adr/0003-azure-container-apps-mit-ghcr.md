@@ -1,6 +1,6 @@
 # ADR 0003: Azure Container Apps (Verbrauchsplan) mit Image aus GHCR
 
-**Status:** angenommen, Einrichtung offen · 06.12.2026
+**Status:** zurückgestellt am 07.12.2026, abgelöst durch [ADR 0004](0004-api-auf-vercel-ohne-lightgbm.md). Image und `infra/azure/deploy.sh` bleiben als Alternative erhalten. · 06.12.2026
 
 **Kontext:** Die API soll dauerhaft kostenlos laufen. Das Projekt soll außerdem Azure-Erfahrung zeigen. Verfügbar ist ein Azure-for-Students-Konto ohne Kreditkarte.
 

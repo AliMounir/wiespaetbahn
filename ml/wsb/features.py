@@ -10,12 +10,14 @@ Eine Zeile = eine geplante Ankunft eines Fernzugs an einem Halt (nicht der Start
 from __future__ import annotations
 
 from datetime import date
+from typing import TYPE_CHECKING
 
 import duckdb
-import holidays
-import polars as pl
 
 from wsb.data import FULL_COVERAGE_FROM
+
+if TYPE_CHECKING:  # Polars und holidays braucht nur das Training, die API kommt ohne aus
+    import polars as pl
 
 CLASS_NAMES = ['pünktlich (<6)', '6–15', '16–30', '31–60', '>60', 'fällt aus']
 N_CLASSES = len(CLASS_NAMES)
@@ -46,6 +48,9 @@ FEATURES = CATEGORICAL + CALENDAR + STATIC + history_feature_names()
 
 def holiday_table(first_year: int, last_year: int) -> pl.DataFrame:
     """Je Tag: in wie vielen Bundesländern ist Feiertag (0–16)? Fängt auch regionale Feiertage ab."""
+    import holidays
+    import polars as pl
+
     years = range(first_year, last_year + 1)
     per_state = [holidays.Germany(years=years, subdiv=s) for s in holidays.Germany.subdivisions]
     days = pl.date_range(date(first_year, 1, 1), date(last_year, 12, 31), eager=True)

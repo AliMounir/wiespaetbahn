@@ -2,13 +2,11 @@
 name = "wiespaetbahn"
 version = "0.1.0"
 requires-python = ">=3.12"
+# Laufzeit der API: bewusst schlank (Serverless-tauglich, ohne OpenMP). Training steht in der Gruppe "train".
 dependencies = [
     "duckdb>=2.0.1",
     "fastapi>=0.165.2",
-    "holidays>=0.110",
-    "lightgbm>=4.7.0",
-    "polars>=2.2.0",
-    "pyarrow>=26.0.1",
+    "numpy>=2.5.5",
     "uvicorn>=0.55.0",
 ]
 
@@ -20,11 +18,25 @@ build-backend = "hatchling.build"
 packages = ["ml/wsb"]
 
 [dependency-groups]
+train = [
+    "holidays>=0.110",
+    "lightgbm>=4.7.0",
+    "polars>=2.2.0",
+    "pyarrow>=26.0.1",
+]
 dev = [
     "httpx>=0.29.0",
     "pytest>=9.2.0",
     "scikit-learn>=1.9.1",
+    { include-group = "train" },
 ]
+
+# Vercel (FastAPI-Erkennung): Einstieg und Build-Schritt für das API-Projekt. Siehe docs/RUNBOOK.md.
+[tool.vercel]
+entrypoint = "vercel_api:app"
+
+[tool.vercel.scripts]
+build = "python ml/fetch_artifacts.py"
 
 [tool.pytest.ini_options]
 pythonpath = ["services/predictor"]
