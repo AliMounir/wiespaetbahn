@@ -29,7 +29,7 @@ npm run lint && npm run build
 ## Environment variables
 | Variable | Purpose |
 |---|---|
-| `API_URL` | base URL of the predictor API, e.g. `https://wiespaetbahn-api.vercel.app` (no trailing slash) |
+| `API_URL` | base URL of the predictor API, e.g. `https://wiespaetbahn-nine.vercel.app` (no trailing slash) |
 | `IMPRESSUM_NAME`, `IMPRESSUM_ANSCHRIFT`, `IMPRESSUM_EMAIL` | contact data for Impressum/Datenschutz (address lines separated by `\|`). Kept out of the public repo on purpose. |
 
 ## Charts

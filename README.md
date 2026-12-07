@@ -12,7 +12,7 @@ Ground rule: **the model predicts, the code explains, the text bank jokes.** Eve
 [![CI](https://github.com/AliMounir/wiespaetbahn/actions/workflows/ci.yml/badge.svg)](https://github.com/AliMounir/wiespaetbahn/actions/workflows/ci.yml)
 ![Data CC BY 4.0](https://img.shields.io/badge/Data-CC_BY_4.0-64748b?style=flat-square)
 
-**Live:** [wiespaetbahn.vercel.app](https://wiespaetbahn.vercel.app) (German UI) · **API docs:** [wiespaetbahn-api.vercel.app/docs](https://wiespaetbahn-api.vercel.app/docs)
+**Live:** [wiespaetbahn-vxb4.vercel.app](https://wiespaetbahn-vxb4.vercel.app) (German UI) · **API docs:** [wiespaetbahn-nine.vercel.app/docs](https://wiespaetbahn-nine.vercel.app/docs)
 
 <p align="center">
   <img src="docs/img/prognose.png" alt="Forecast page for ICE 615 Stuttgart → Munich: realistic arrival 00:34 instead of 00:29, probability per delay class, three SHAP-based reasons and the last 30 real arrivals" width="820">
@@ -24,7 +24,7 @@ Ground rule: **the model predicts, the code explains, the text bank jokes.** Eve
 - **Forecast per train:** a probability distribution over `on time (< 6 min) · 6–15 · 16–30 · 31–60 · > 60 · cancelled`, the “realistic” arrival (median), a 90 % bound, and the **three main reasons** from exact SHAP values, written as plain facts (“Munich Hbf: 50 % of long-distance arrivals on time in the last 91 days”).
 - **History:** the last 30 real arrivals of that train at that station, as a chart with a table view.
 - **Sarcasm, pre-written:** 48 lines in 6 moods, chosen deterministically from the forecast. Tests enforce that the templates contain no digits, so the jokes can never invent a number.
-- **Self-assessment:** [“Wie gut ist das Orakel?”](https://wiespaetbahn.vercel.app/orakel) shows the evaluation, including where the model is *not* better.
+- **Self-assessment:** [“Wie gut ist das Orakel?”](https://wiespaetbahn-vxb4.vercel.app/orakel) shows the evaluation, including where the model is *not* better.
 
 ## Results (honest version)
 

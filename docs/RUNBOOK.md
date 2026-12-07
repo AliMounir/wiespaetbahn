@@ -16,9 +16,9 @@ data/interim/fv-YYYY-MM.parquet (~7 MB/Monat)
 artifacts/  (serving.duckdb 12 MB · wsb-lgbm.txt 6 MB · wsb-lgbm.json · metrics.json)
    │  GitHub Release „model-YYYY-MM-DD“
    ▼
-Vercel, Projekt „API“ (Python-Funktion, lädt das Release beim Build)   →  https://<api>.vercel.app
+Vercel, Projekt „API“ (Python-Funktion, lädt das Release beim Build)   →  https://wiespaetbahn-nine.vercel.app
    ▲ serverseitige Aufrufe
-Vercel, Projekt „Website“ (Next.js, Root Directory apps/web)            →  https://<website>.vercel.app
+Vercel, Projekt „Website“ (Next.js, Root Directory apps/web)            →  https://wiespaetbahn-vxb4.vercel.app
 
 Alternative (ADR 0003): Docker-Image (GHCR) → Azure Container Apps
 ```
@@ -64,7 +64,7 @@ Es gibt **keine Secrets**: Die API liest nur öffentliche Daten. Einziges option
 
 | Variable | Bedeutung |
 |---|---|
-| `API_URL` | Adresse der API, z. B. `https://wiespaetbahn-api.vercel.app` (ohne `/` am Ende) |
+| `API_URL` | Adresse der API, derzeit `https://wiespaetbahn-nine.vercel.app` (ohne `/` am Ende) |
 | `IMPRESSUM_NAME`, `IMPRESSUM_ANSCHRIFT`, `IMPRESSUM_EMAIL` | Kontaktangaben für Impressum und Datenschutz. Anschrift-Zeilen mit `\|` trennen. Absichtlich nicht im öffentlichen Repo. |
 
 Die Website ruft die API nur vom Server aus auf. Für die API ist sie deshalb **ein** Client: Das Rate-Limit (60/Min.) gilt für alle Besucher zusammen, abgefedert durch den Cache der Website (Antworten stundenweise).
@@ -87,13 +87,13 @@ gh release create "model-$(date +%Y-%m-%d)" artifacts/* --notes-file ml/reports/
 
 1. ✅ **GitHub:** öffentliches Repo [AliMounir/wiespaetbahn](https://github.com/AliMounir/wiespaetbahn) (06.12.2026).
 2. ✅ **Erstes Modell-Release:** `model-2026-12-06` (Modell, Serving-Datenbank, Bewertung).
-3. **Vercel, Projekt „API“:** *Add New → Project →* dieses Repo importieren, Name z. B. `wiespaetbahn-api`.
+3. ✅ **Vercel, Projekt „API“** (07.12.2026, https://wiespaetbahn-nine.vercel.app): *Add New → Project →* dieses Repo importieren.
    *Root Directory* bleibt die Repo-Wurzel, *Framework Preset* „FastAPI“ wird erkannt. Vercel liest `[tool.vercel]`
    in `pyproject.toml`: Einstieg `vercel_api.py`, Build-Schritt `ml/fetch_artifacts.py`. Umgebungsvariablen sind
-   nicht nötig. Prüfen: `https://<api>.vercel.app/health` antwortet mit `"status":"ok"`.
-4. **Vercel, Projekt „Website“:** dasselbe Repo noch einmal importieren (oder ein bestehendes Projekt umstellen),
+   nicht nötig. Prüfen: `https://wiespaetbahn-nine.vercel.app/health` antwortet mit `"status":"ok"`.
+4. ✅ **Vercel, Projekt „Website“** (07.12.2026, https://wiespaetbahn-vxb4.vercel.app): dasselbe Repo noch einmal importieren (oder ein bestehendes Projekt umstellen),
    *Root Directory* `apps/web`, *Framework* Next.js. Umgebungsvariablen: `API_URL` (Adresse aus Schritt 3) und
-   `IMPRESSUM_NAME`, `IMPRESSUM_ANSCHRIFT`, `IMPRESSUM_EMAIL`. Danach neu deployen.
+   `IMPRESSUM_NAME`, `IMPRESSUM_ANSCHRIFT`, `IMPRESSUM_EMAIL` (**Impressum noch offen**). Danach neu deployen.
 5. **Deploy-Hook für das Monatsupdate:** im API-Projekt *Settings → Git → Deploy Hooks* einen Hook für `main` anlegen
    und als Secret speichern: `gh secret set VERCEL_DEPLOY_HOOK_API` (URL einfügen).
 6. *Optional, Azure-Variante (ADR 0003):* Azure for Students aktivieren, Azure CLI, `az login`, dann
